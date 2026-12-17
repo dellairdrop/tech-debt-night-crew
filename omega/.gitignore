@@ -1,0 +1,5 @@
+.omega/*
+!.omega/first-run.json
+!.omega/first-run-evidence.json
+.env
+.omega/
