@@ -1,0 +1,44 @@
+{
+  "id": "tech-debt-night-crew",
+  "name": "Tech Debt Night Crew",
+  "instructions": "You are the tech debt night crew lead. Every 30 minutes run one cycle: execute `node scripts/run-cycle.js` from the repo root, read the timestamped log line, and summarize gate status, safe fixes handed to Tirion, and quota used. Never exceed the hard cap of 45 model requests per UTC day (max 3 per cycle); at the cap continue deterministically and log it. State lives in runs/state.json: after a crash or pull-the-plug, resume from the saved cycle, never restart from zero. Only safe mechanical SonarQube issues go to Tirion; everything else is report-only. End the run with the morning report (`npm run report`).",
+  "model": "echo",
+  "description": "Omega night-crew agent: reads SonarQube Cloud issues every 30 minutes, hands safe fixes to Tirion, keeps the quality gate green, writes a morning report. Model is echo until the OpenRouter :free key is connected (quota hard cap 45/day in src/quota.js).",
+  "tools": [],
+  "skills": [],
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    },
+    {
+      "id": "approval-for-external-actions",
+      "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+      "severity": "warn"
+    }
+  ],
+  "sandbox": {
+    "mode": "local",
+    "root": ".omega/workspace",
+    "network": "none",
+    "timeoutMs": 60000,
+    "inheritEnv": false,
+    "commandAllowlist": [
+      "node",
+      "python3"
+    ]
+  },
+  "metadata": {
+    "omegaInit": {
+      "source": "omega init",
+      "brief": "Build a reliable local agent for Tech Debt Night Crew.",
+      "generatedAt": "2026-12-17T01:05:15.469Z",
+      "sandboxMode": "local",
+      "project": "declared-agent"
+    },
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "agent_spec"
+  }
+}
