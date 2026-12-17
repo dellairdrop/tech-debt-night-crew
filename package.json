@@ -1,0 +1,13 @@
+{
+  "name": "tech-debt-night-crew",
+  "version": "0.1.0",
+  "description": "Omega night-crew agents read SonarQube Cloud issues, hand safe fixes to Tirion, keep the quality gate green, and write a morning report.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test",
+    "cycle": "node scripts/run-cycle.js",
+    "report": "node scripts/morning-report.js"
+  }
+}
